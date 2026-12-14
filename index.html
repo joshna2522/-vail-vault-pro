@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VAILVAULT Pro — Global Diagnostic Laboratory | Emergency Medicine Vial Inventory</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Dark Navy Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="9" fill="url(#vvGrad)" />
+            <path d="M11 8.5H21M13 8.5V13.2L9.8 19.6C9.1 21 10.1 22.7 11.7 22.7H20.3C21.9 22.7 22.9 21 22.2 19.6L19 13.2V8.5" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.3 18.2H20.7" stroke="#5EEAD4" stroke-width="1.8" stroke-linecap="round" />
+            <defs>
+              <linearGradient id="vvGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0284C7" />
+                <stop offset="1" stop-color="#0D9488" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">VAILVAULT <span class="brand-pro">Pro</span></span>
+          <span class="brand-subtitle">Global Diagnostic Laboratory</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Core Operations</div>
+      <nav class="sidebar-nav" id="sidebarNav">
+        <button class="nav-item active" data-page="dashboard">
+          <span class="nav-icon" data-icon="dashboard"></span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="inventory">
+          <span class="nav-icon" data-icon="vials"></span>
+          <span class="nav-label">Emergency Medicine Inventory</span>
+          <span class="nav-pill" id="navVialCount">0</span>
+        </button>
+        <button class="nav-item" data-page="monitoring">
+          <span class="nav-icon" data-icon="radar"></span>
+          <span class="nav-label">Live Monitoring</span>
+          <span class="nav-dot-live" title="Simulated IR Preview"></span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section-label">Oversight &amp; Configuration</div>
+      <nav class="sidebar-nav" id="sidebarNavSecondary">
+        <button class="nav-item" data-page="alerts">
+          <span class="nav-icon" data-icon="bell"></span>
+          <span class="nav-label">Alerts &amp; Notifications</span>
+          <span class="nav-badge-alert" id="navAlertCount">0</span>
+        </button>
+        <button class="nav-item" data-page="history">
+          <span class="nav-icon" data-icon="history"></span>
+          <span class="nav-label">Inventory History</span>
+        </button>
+        <button class="nav-item" data-page="settings">
+          <span class="nav-icon" data-icon="settings"></span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-unit-card">
+          <div class="unit-card-header">
+            <span class="unit-badge">UI Stage 1</span>
+            <span class="unit-rack-id">Rack R1 (24 Slots)</span>
+          </div>
+          <p class="unit-card-note">Simulated IR rack telemetry active until ESP32 hardware is connected.</p>
+          <div class="unit-capacity-row">
+            <span>Slot Utilization</span>
+            <strong id="sidebarSlotUsage">0 / 24</strong>
+          </div>
+          <div class="unit-progress-track">
+            <div class="unit-progress-fill" id="sidebarSlotBar" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-brand-compact">
+            <span class="topbar-brand-name">VAILVAULT <span class="brand-pro-dark">Pro</span></span>
+            <span class="topbar-divider">/</span>
+            <span class="topbar-page-title" id="topbarPageTitle">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Laboratory Status Pill -->
+          <div class="lab-status-pill" title="Simulated preview mode — ESP32 hardware not connected yet">
+            <span class="status-indicator-dot"></span>
+            <span class="lab-status-label">Global Diagnostic Laboratory:</span>
+            <strong class="lab-status-value">Simulated (ESP32 Offline)</strong>
+          </div>
+
+          <!-- Notification Bell + Popover -->
+          <div class="notification-wrapper" id="notificationWrapper">
+            <button class="icon-action-btn" id="notificationBtn" aria-label="Open alerts and notifications" aria-expanded="false">
+              <span data-icon="bell"></span>
+              <span class="notif-badge" id="topbarAlertBadge">0</span>
+            </button>
+            <div class="notif-popover" id="notifPopover" role="dialog" aria-label="Recent notifications">
+              <div class="notif-popover-header">
+                <div>
+                  <h4>Active Stock Alerts</h4>
+                  <p id="notifPopoverSub">Monitoring against threshold</p>
+                </div>
+                <button class="text-link-btn" id="viewAllAlertsBtn">View all</button>
+              </div>
+              <div class="notif-popover-list" id="notifPopoverList"></div>
+            </div>
+          </div>
+
+          <!-- Lab User Profile Pill -->
+          <div class="user-chip">
+            <div class="user-avatar">DR</div>
+            <div class="user-meta">
+              <span class="user-name">Dr. R. Nair</span>
+              <span class="user-role">Lab Supervisor</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Page View -->
+      <main class="main-content" id="mainContent" tabindex="-1">
+        <!-- Rendered dynamically by js/app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit / Restock Vial Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalTitle">Add Emergency Medicine Vial</h3>
+          <p id="modalSubtitle">Register a medicine vial and assign a storage slot.</p>
+        </div>
+        <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/sensorService.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/pages.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
